@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color:antiquewhite;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+   
+
+    nav {
+      width: 100%;
+      height:150px;
+      border: 4px solid #ddd;
+      background-image: url('download (5).jpg'); /* path to your image */
+      background-size: cover;   /* make it cover the whole page */
+      background-position: center; /* center the image */
+      background-repeat: no-repeat;     
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: left;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      margin-left:20px;
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    h2 {
+      height: 10x;
+      padding: 6px 12px;
+      color:black ;
+      text-decoration: none;
+      font-size: 25px;
+    }
+
+     .container {
+      display: flex;
+      justify-content: space-around;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+      width: 45%;
+      min-width: 280px;
+      text-align: center;
+      gap:20px;
+    }
+
+    .card h2 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .btn1 {
+      display: inline-block;
+      padding: 10px 20px;
+      background:yellowgreen;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .btn1:hover {
+      background:antiquewhite;
+    }
+    
+    .quiz{
+      padding :20px 0;
+    }
+
+    h3{
+        font-size:18px ;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    .btn{
+      background: white;
+      color:black;
+      font-weight: 500;
+      width:100%;
+      border: 1px solid black;
+      padding: 10px;
+      margin:10px 0;
+      text-align: left;
+      border-radius: 4px;
+      cursor:pointer;
+      transition: all 0.3s;
+    }
+    .btn:hover:not([disabled]){
+      background:black;
+      color:white;
+    }
+
+    .btn:disabled{
+      cursor:no-drop;
+    }
+
+    #next-btn {
+      background: yellowgreen;
+      color:black;
+      font-weight: 500;
+      width:150px;
+      border:0;
+      padding:10px;
+      margin:20px auto 0;
+      border-radius: 4px;
+      cursor:pointer;
+      display:block;
+    }
+
+    .correct{
+      background: yellowgreen;
+    }
+
+    .incorrect{
+      background: red;
+    }
+
+    
+  
+  </style>
+
+</head>
+<body>
+
+  <!-- Profile style main photo -->
+   <nav>
+        <div class="profile">
+            <!---<img src="#" alt="Main Profile Photo">-->
+
+            
+        </div>
+   </nav>
+  <!-- Extra photo gallery -->
+  <div class="gallery">
+
+         <img src="The Lion and the Mouse.jpg" alt="Story Photo-1">
+
+         <h2 >The Lion And The Mouse</h2>
+
+    
+  </div>
+
+  <h1 style="text-align:center; margin-bottom: 30px;">Learn More About English Throught Bed-Time Story</h1>
+
+  <div class="container">
+
+    <!-- Video & Audio Box -->
+    <div class="card">
+      <h2 class="btn1">Video & Audio</h2>
+      <p>Watch and listen to learning content designed to improve skills.</p>
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/QzlNTvW7a_U?si=16ruVrXlc9syPetP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+    <!-- Quiz Box -->
+    <div class="card">
+      <h2 class="btn1">Quiz</h2>
+      <p>Test your knowledge with fun and interactive quizzes.</p>
+      <div class="quiz">
+         <h3 id="question">Question Goes Here</h3>
+         <div id="answer-buttons">
+             <button class="btn">Answer 1</button>
+             <button class="btn">Answer 2</button>
+             <button class="btn">Answer 3</button>
+             <button class="btn">Answer 4</button>
+         </div>
+         <div>
+             <button id="next-btn">Next</button>
+         </div>
+      </div>
+      
+    </div>
+    
+
+    
+
+  </div>
+
+  <script>
+    // The lion and the mouse
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('DOM loaded — quiz script starting');
+
+      // ====== QUESTIONS ======
+      const questions = [
+        { question: "How did the mouse first meet the lion?", answers: [
+            { text: "The mouse fell into the lion’s den by accident", correct: false },
+            { text: "The lion was hunting the mouse for food", correct: false },
+            { text: "The lion called the mouse for help", correct: true },
+            { text: "The mouse ran over the sleeping lion and woke him up", correct: false }
+        ]},
+        { question: "What did the lion do when he first caught the mouse?", answers: [
+            { text: " He ate the mouse immediately", correct: false },
+            { text: "He got angry but decided to let the mouse go", correct: true },
+            { text: "He kept the mouse as a pet", correct: false },
+            { text: " He asked the mouse to find food for him", correct: false }
+        ]},
+        { question: "How did the mouse help the lion later in the story?", answers: [
+            { text:"By bringing him food", correct: false },
+            { text: "By warning him about hunters", correct: false },
+            { text:"By chewing the ropes and setting him free from a trap", correct: true},
+            { text: "By chasing away other animals", correct: false }
+        ]},
+        { question: "What is the moral lesson of the story?", answers: [
+            { text: "Never trust small animals", correct: false },
+            { text: "Kindness is always repaid", correct: true },
+            { text: "Lions should never sleep in the forest", correct: false },
+            { text: "Mice are stronger than lions", correct: false }
+        ]}
+      ];
+
+      // ====== ELEMENTS ======
+      const questionElement = document.getElementById('question');
+      const answerButtons = document.getElementById('answer-buttons');
+      const nextButton = document.getElementById('next-btn');
+
+      if (!questionElement || !answerButtons || !nextButton) {
+        console.error('Required DOM elements not found. Check the element IDs.');
+        return;
+      }
+
+      // ====== STATE ======
+      let currentQuestionIndex = 0;
+      let score = 0;
+
+      function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        nextButton.textContent = 'Next';
+        console.log('startQuiz called');
+        showQuestion();
+      }
+
+      function showQuestion() {
+        resetState();
+        const q = questions[currentQuestionIndex];
+        console.log('showQuestion', currentQuestionIndex, q && q.question);
+        questionElement.textContent = `${currentQuestionIndex + 1}. ${q.question}`;
+
+        q.answers.forEach(answer => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn';
+          btn.textContent = answer.text;
+          // store "true"/"false" as strings for reliable comparison
+          btn.dataset.correct = answer.correct ? 'true' : 'false';
+          btn.addEventListener('click', selectAnswer);
+          answerButtons.appendChild(btn);
+        });
+      }
+
+      function resetState() {
+        nextButton.style.display = 'none';
+        while (answerButtons.firstChild) {
+          answerButtons.removeChild(answerButtons.firstChild);
+        }
+      }
+
+      function selectAnswer(e) {
+        const selectedBtn = e.currentTarget;
+        const isCorrect = selectedBtn.dataset.correct === 'true';
+        console.log('selected answer:', selectedBtn.textContent, 'isCorrect=', isCorrect);
+
+        if (isCorrect) {
+          selectedBtn.classList.add('correct');
+          score++;
+        } else {
+          selectedBtn.classList.add('incorrect');
+        }
+
+        // show correct answer and disable all buttons
+        Array.from(answerButtons.children).forEach(btn => {
+          if (btn.dataset.correct === 'true') btn.classList.add('correct');
+          btn.disabled = true; // boolean, not string
+        });
+
+        nextButton.style.display = 'block';
+      }
+
+      function showScore() {
+        resetState();
+        questionElement.textContent = `You scored ${score} out of ${questions.length}!`;
+        nextButton.textContent = 'Play Again';
+        nextButton.style.display = 'block';
+        console.log('Quiz finished — score:', score);
+      }
+
+      function handleNextButton() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+          showQuestion();
+        } else {
+          showScore();
+        }
+      }
+
+      // Next / Play Again click
+      nextButton.addEventListener('click', () => {
+        if (nextButton.textContent === 'Play Again') {
+          startQuiz();
+        } else {
+          handleNextButton();
+        }
+      });
+
+      // Start first time
+      startQuiz();
+    });
+  </script>
+
+  
+</body> 
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

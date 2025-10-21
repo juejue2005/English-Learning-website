@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color:antiquewhite;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+   
+
+    nav {
+      width: 100%;
+      height:150px;
+      border: 4px solid #ddd;
+      background-image: url('download (5).jpg'); /* path to your image */
+      background-size: cover;   /* make it cover the whole page */
+      background-position: center; /* center the image */
+      background-repeat: no-repeat;     
+    }
+
+    .gallery {
+      display: flex;
+      justify-content: left;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      margin-left:20px;
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 200px;
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    h2 {
+      height: 10x;
+      padding: 6px 12px;
+      color:black ;
+      text-decoration: none;
+      font-size: 25px;
+    }
+
+     .container {
+      display: flex;
+      justify-content: space-around;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.1);
+      width: 45%;
+      min-width: 280px;
+      text-align: center;
+      gap:20px;
+    }
+
+    .card h2 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .btn1 {
+      display: inline-block;
+      padding: 10px 20px;
+      background:yellowgreen;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .btn1:hover {
+      background:antiquewhite;
+    }
+    
+    .quiz{
+      padding :20px 0;
+    }
+
+    h3{
+        font-size:18px ;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    .btn{
+      background: white;
+      color:black;
+      font-weight: 500;
+      width:100%;
+      border: 1px solid black;
+      padding: 10px;
+      margin:10px 0;
+      text-align: left;
+      border-radius: 4px;
+      cursor:pointer;
+      transition: all 0.3s;
+    }
+    .btn:hover:not([disabled]){
+      background:black;
+      color:white;
+    }
+
+    .btn:disabled{
+      cursor:no-drop;
+    }
+
+    #next-btn {
+      background: yellowgreen;
+      color:black;
+      font-weight: 500;
+      width:150px;
+      border:0;
+      padding:10px;
+      margin:20px auto 0;
+      border-radius: 4px;
+      cursor:pointer;
+      display:block;
+    }
+
+    .correct{
+      background: yellowgreen;
+    }
+
+    .incorrect{
+      background: red;
+    }
+
+    
+  
+  </style>
+
+</head>
+<body>
+
+  <!-- Profile style main photo -->
+   <nav>
+        <div class="profile">
+            <!---<img src="#" alt="Main Profile Photo">-->
+
+            
+        </div>
+   </nav>
+  <!-- Extra photo gallery -->
+  <div class="gallery">
+
+         <img src="download (1).jpg" alt="Story Photo-1">
+
+         <h2 >The Princess And Pea</h2>
+
+    
+  </div>
+
+  <h1 style="text-align:center; margin-bottom: 30px;">Learn More About English Throught Bed-Time Story</h1>
+
+  <div class="container">
+
+    <!-- Video & Audio Box -->
+    <div class="card">
+      <h2 class="btn1">Video & Audio</h2>
+      <p>Watch and listen to learning content designed to improve skills.</p>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/pHkiVcH4dqo?si=SbCSK8q8q7w3dftG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+    </div>
+
+    <!-- Quiz Box -->
+    <div class="card">
+      <h2 class="btn1">Quiz</h2>
+      <p>Test your knowledge with fun and interactive quizzes.</p>
+      <div class="quiz">
+         <h3 id="question">Question Goes Here</h3>
+         <div id="answer-buttons">
+             <button class="btn">Answer 1</button>
+             <button class="btn">Answer 2</button>
+             <button class="btn">Answer 3</button>
+             <button class="btn">Answer 4</button>
+         </div>
+         <div>
+             <button id="next-btn">Next</button>
+         </div>
+      </div>
+      
+    </div>
+
+  </div>
+ 
+
+  <script>
+    // The Princess And Pea
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('DOM loaded — quiz script starting');
+
+      // ====== QUESTIONS ======
+      const questions = [
+        { question: " Why did the queen put a pea under many mattresses?", answers: [
+            { text: "To see if the princess could sleep on it", correct: false },
+            { text: " To test if the princess was really a princess", correct: true },
+            { text: "To make the princess uncomfortable for fun", correct: false },
+            { text: "To see if the prince liked the princess", correct: false }
+        ]},
+        { question: "How many mattresses were stacked on top of the pea?", answers: [
+            { text: "5", correct: false },
+            { text: "10", correct: false },
+            { text: "30", correct: false },
+            { text: "30", correct: true }
+        ]},
+        { question: " How did the princess react to the bed?", answers: [
+            { text: "She slept peacefully all night", correct: false },
+            { text: " She couldn’t sleep because she felt something hard", correct: true },
+            { text: "She jumped out of bed immediately", correct: false },
+            { text: "She called the prince for help", correct: false }
+        ]},
+        { question: "What does the story teach us?", answers: [
+            { text: " True royalty can be recognized by sensitivity and refinement", correct: true },
+            { text: " Always sleep with many mattresses", correct: false },
+            { text: " Princes are always clever", correct: false },
+            { text: "Never trust the queen’s tests", correct: false }
+        ]}
+      ];
+
+      // ====== ELEMENTS ======
+      const questionElement = document.getElementById('question');
+      const answerButtons = document.getElementById('answer-buttons');
+      const nextButton = document.getElementById('next-btn');
+
+      if (!questionElement || !answerButtons || !nextButton) {
+        console.error('Required DOM elements not found. Check the element IDs.');
+        return;
+      }
+
+      // ====== STATE ======
+      let currentQuestionIndex = 0;
+      let score = 0;
+
+      function startQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        nextButton.textContent = 'Next';
+        console.log('startQuiz called');
+        showQuestion();
+      }
+
+      function showQuestion() {
+        resetState();
+        const q = questions[currentQuestionIndex];
+        console.log('showQuestion', currentQuestionIndex, q && q.question);
+        questionElement.textContent = `${currentQuestionIndex + 1}. ${q.question}`;
+
+        q.answers.forEach(answer => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn';
+          btn.textContent = answer.text;
+          // store "true"/"false" as strings for reliable comparison
+          btn.dataset.correct = answer.correct ? 'true' : 'false';
+          btn.addEventListener('click', selectAnswer);
+          answerButtons.appendChild(btn);
+        });
+      }
+
+      function resetState() {
+        nextButton.style.display = 'none';
+        while (answerButtons.firstChild) {
+          answerButtons.removeChild(answerButtons.firstChild);
+        }
+      }
+
+      function selectAnswer(e) {
+        const selectedBtn = e.currentTarget;
+        const isCorrect = selectedBtn.dataset.correct === 'true';
+        console.log('selected answer:', selectedBtn.textContent, 'isCorrect=', isCorrect);
+
+        if (isCorrect) {
+          selectedBtn.classList.add('correct');
+          score++;
+        } else {
+          selectedBtn.classList.add('incorrect');
+        }
+
+        // show correct answer and disable all buttons
+        Array.from(answerButtons.children).forEach(btn => {
+          if (btn.dataset.correct === 'true') btn.classList.add('correct');
+          btn.disabled = true; // boolean, not string
+        });
+
+        nextButton.style.display = 'block';
+      }
+
+      function showScore() {
+        resetState();
+        questionElement.textContent = `You scored ${score} out of ${questions.length}!`;
+        nextButton.textContent = 'Play Again';
+        nextButton.style.display = 'block';
+        console.log('Quiz finished — score:', score);
+      }
+
+      function handleNextButton() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+          showQuestion();
+        } else {
+          showScore();
+        }
+      }
+
+      // Next / Play Again click
+      nextButton.addEventListener('click', () => {
+        if (nextButton.textContent === 'Play Again') {
+          startQuiz();
+        } else {
+          handleNextButton();
+        }
+      });
+
+      // Start first time
+      startQuiz();
+    });
+  </script>
+
+  
+</body> 
+</html>
+
+
+
+
+
+
+
+
+
+
+
